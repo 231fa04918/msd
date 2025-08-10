@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Team Build-Up — Demo Frontend (HTML + CSS)</title>
+<meta name="description" content="Beginner-friendly frontend for Team Build-Up App (HTML + CSS only)" />
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="wrap" role="main">
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden="true">TB</div>
+        <div>
+          <h1>Team Build-Up</h1>
+          <p class="lead">Beginner-friendly app UI — create teams, add members, assign roles</p>
+        </div>
+      </div>
+      <div style="text-align:right">
+        <p class="muted">Ready-made HTML + CSS demo • No JavaScript required</p>
+        <p class="muted" style="font-size:12px;margin-top:6px">Tip: Add small JS later to persist teams.</p>
+      </div>
+    </header>
+
+    <div class="main">
+      <!-- LEFT: Create Team -->
+      <section class="card" aria-labelledby="create-heading">
+        <h2 id="create-heading" style="margin-top:0">Create Team</h2>
+        <p class="small">Fill the form and click <strong>Create Team</strong>. This demo includes several preset member input rows for convenience.</p>
+
+        <form id="createTeam" onsubmit="return false;" novalidate>
+          <label for="teamName">Team Name</label>
+          <input id="teamName" name="teamName" type="text" required placeholder="e.g. RoboLeague A" autofocus />
+
+          <label for="category">Category</label>
+          <select id="category" name="category" required>
+            <option value="">Choose category</option>
+            <option>Sports</option>
+            <option>Academic Project</option>
+            <option>Event / Volunteer</option>
+            <option>Small Business</option>
+            <option>Other</option>
+          </select>
+
+          <label for="description">Description <span class="muted"> (optional)</span></label>
+          <textarea id="description" name="description" placeholder="Write a short description (purpose, deadline, location...)"></textarea>
+
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <label style="margin:0">Members</label>
+            <a class="muted-2" href="#members-help" style="text-decoration:none;font-size:13px">Need help?</a>
+          </div>
+          <div class="member-list" id="members">
+            <div class="member-input">
+              <input type="text" name="member1" placeholder="Member name (e.g. Alice)" />
+              <input type="text" name="role1" placeholder="Role (e.g. Captain)" />
+            </div>
+            <div class="member-input">
+              <input type="text" name="member2" placeholder="Member name (e.g. Bob)" />
+              <input type="text" name="role2" placeholder="Role (e.g. Coach)" />
+            </div>
+            <div class="member-input">
+              <input type="text" name="member3" placeholder="Member name (optional)" />
+              <input type="text" name="role3" placeholder="Role (optional)" />
+            </div>
+            <div class="member-input">
+              <input type="text" name="member4" placeholder="Member name (optional)" />
+              <input type="text" name="role4" placeholder="Role (optional)" />
+            </div>
+          </div>
+
+          <p class="hint">This demo doesn't save data without JavaScript. For a persistent app, a few lines of JS can store teams in LocalStorage — easy to add later.</p>
+
+          <div style="display:flex;gap:10px;margin-top:8px">
+            <button class="btn" title="Create team (demo)">Create Team</button>
+            <button class="btn ghost" title="Reset form" type="reset">Reset</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- RIGHT: Teams List -->
+      <section>
+        <div class="card" style="margin-bottom:12px">
+          <div class="tools">
+            <div class="search">
+              <input type="search" placeholder="Search teams (demo)"/>
+              <button class="btn ghost">Search</button>
+            </div>
+            <div class="filters">
+              <select aria-label="Filter category">
+                <option>All Categories</option>
+                <option>Sports</option>
+                <option>Academic Project</option>
+                <option>Event</option>
+              </select>
+              <a class="btn ghost" href="#preview1" title="Quick preview">Quick preview</a>
+            </div>
+          </div>
+
+          <h3 style="margin:6px 0 12px 0">Recent Teams</h3>
+
+          <!-- Example team cards -->
+          <details class="team" open>
+            <summary>
+              <div class="team-meta">
+                <div class="avatar">RA</div>
+                <div>
+                  <div class="team-title">RoboLeague A</div>
+                  <div class="team-sub">Robotics competition • 8 members</div>
+                </div>
+              </div>
+              <div style="text-align:right">
+                <div class="muted-2">Last edited: 3 days ago</div>
+              </div>
+            </summary>
+            <div class="team-body">
+              <div>
+                <div class="members">
+                  <div class="member"><strong>Dhoni</strong><span class="role">Captain</span></div>
+                  <div class="member"><strong>Jaddu</strong><span class="role">Coach</span></div>
+                  <div class="member"><strong>Abd</strong><span class="role">Programmer</span></div>
+                </div>
+              </div>
+              <div class="team-actions">
+                <a href="#preview1">Preview</a>
+                <a href="#" style="border-color:#fbe7e7;color:var(--danger)">Delete</a>
+              </div>
+            </div>
+          </details>
+        </div>
+      </section>
+    </div>
+
+    <!-- Preview Modal -->
+    <div id="preview1" class="modal">
+      <div class="modal-card">
+        <div style="display:flex;gap:12px;align-items:center">
+          <h3 style="margin:0">Preview — RoboLeague A</h3>
+          <a class="close" href="#">Close ✕</a>
+        </div>
+        <p class="muted" style="margin-top:6px">Category: Robotics • 8 members</p>
+        <div style="margin-top:12px">
+          <strong>Members</strong>
+          <ul style="margin-left:18px;color:var(--muted)">
+            <li>Dhoni — Captain</li>
+            <li>Jaddu — Coach</li>
+            <li>Abd — Programmer</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <div>Team Build-Up • Beginner demo UI — HTML + CSS</div>
+    </footer>
+  </div>
+</body>
+</html>
